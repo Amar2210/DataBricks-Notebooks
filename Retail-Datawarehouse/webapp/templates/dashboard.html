@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retail overview · Local KPI dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to overview</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">R</span> Retail warehouse</div>
+    <span class="local-badge"><span aria-hidden="true">●</span> Local dashboard</span>
+  </header>
+  <main id="overview">
+    <div class="page-heading">
+      <div><p class="eyebrow">PURCHASE-DATE ANALYTICS</p><h1>Retail overview</h1>
+      <p class="lede">Four core metrics. One shared view of your order history.</p></div>
+      <span class="source-tag">Gold layer · Read only</span>
+    </div>
+
+    <section class="period-panel" aria-labelledby="period-heading">
+      <div class="period-intro"><h2 id="period-heading">Reporting period</h2>
+        <p>Inclusive purchase dates, shared by all four metrics.</p></div>
+      <div class="date-controls" aria-describedby="date-note">
+        <label for="start-date">Start date<input id="start-date" type="date" min="0001-01-01" max="9999-12-30" required disabled></label>
+        <span class="date-divider" aria-hidden="true">—</span>
+        <label for="end-date">End date<input id="end-date" type="date" min="0001-01-01" max="9999-12-30" required disabled></label>
+        <button type="button" class="button secondary" id="apply" disabled>Apply</button>
+      </div>
+      <p id="date-note" class="control-note">Full history loads automatically. Edit both dates, then Apply. Refresh full history resets the selection to all available dates.</p>
+    </section>
+
+    <section id="results" aria-labelledby="results-heading" aria-busy="true">
+      <div class="results-heading"><h2 id="results-heading">Key performance indicators</h2>
+        <span id="effective-range" class="range-label">Discovering full history…</span></div>
+      <div class="metric-grid">
+        <article class="metric-card"><p class="metric-label">Revenue</p><p class="metric-value" id="revenue">—</p>
+          <p class="metric-detail">Total order payments</p></article>
+        <article class="metric-card"><p class="metric-label">Orders</p><p class="metric-value" id="orders">—</p>
+          <p class="metric-detail">Distinct orders purchased</p></article>
+        <article class="metric-card"><p class="metric-label"><abbr title="Average order value">AOV</abbr></p><p class="metric-value" id="aov">—</p>
+          <p class="metric-detail">Average value per order</p></article>
+        <article class="metric-card"><p class="metric-label">Unique Customers</p><p class="metric-value" id="unique-customers">—</p>
+          <p class="metric-detail">Distinct business customers</p></article>
+      </div>
+      <div id="feedback" class="feedback" data-state="loading">
+        <div class="feedback-copy"><span id="state-icon" class="state-icon" aria-hidden="true">…</span>
+          <div role="status" aria-live="polite" aria-atomic="true"><p id="status-title">Loading full history</p>
+            <p id="status-detail">Discovering available dates and retrieving all four metrics.</p></div></div>
+        <button type="button" class="button primary" id="retry" disabled>Loading…</button>
+      </div>
+    </section>
+    <footer><p>All order statuses · Purchase-date basis · No currency conversion</p>
+      <p>Refresh or retry submits new warehouse work. A timeout does not confirm remote cancellation.</p></footer>
+    <noscript><p class="noscript">JavaScript is required to request KPIs. No warehouse work has been submitted by this page.</p></noscript>
+  </main>
+</body>
+</html>

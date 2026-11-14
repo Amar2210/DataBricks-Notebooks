@@ -128,6 +128,17 @@ Retail-Datawarehouse/
 └── genie/GENIE_SETUP.md     # Agent rebuild guide (sources + instructions + examples)
 ```
 
+## Local KPI dashboard
+
+The Flask + plain JavaScript dashboard shows Revenue, Orders, AOV and Unique
+Customers from the existing Gold SQL. Apply a custom date range or use
+**Refresh full history** to reset the range without reloading the page.
+
+See the [Windows setup guide](docs/guides/local-kpi-dashboard-setup.md) and
+[API reference](docs/api/kpi-api-spec.md). Copy `.env.example` to `.env`, fill in
+your private backend settings, then run `python -m webapp` from this folder
+using the feature-local virtual environment. `.env` is excluded from Git.
+
 ## Reproduce
 
 1. Run notebooks `01` -> `04` in Databricks (Free Edition serverless works).

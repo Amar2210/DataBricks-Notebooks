@@ -1,0 +1,30 @@
+# Tested with CPython 3.13.5 on Windows. Lean connector; no Arrow extra.
+Flask==3.1.2
+databricks-sql-connector==4.9.0
+python-dotenv==1.2.1
+
+# Tested transitive runtime dependencies
+blinker==1.9.0
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.1
+colorama==0.4.6
+et_xmlfile==2.0.0
+idna==3.20
+itsdangerous==2.2.0
+Jinja2==3.1.6
+lz4==4.4.5
+MarkupSafe==3.0.4
+numpy==2.5.4
+oauthlib==4.0.1
+openpyxl==3.1.5
+pandas==3.1.1
+pybreaker==1.4.1
+PyJWT==2.15.1
+python-dateutil==2.9.0.post0
+requests==2.34.2
+six==1.17.0
+thrift==0.25.0
+tzdata==2026.6
+urllib3==2.8.0
+Werkzeug==3.1.9

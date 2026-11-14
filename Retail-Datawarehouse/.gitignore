@@ -1,0 +1,14 @@
+# Feature-local Python tools and disposable test artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.test-artifacts/
+
+# Never commit local credentials or environment files
+.env
+.env.*
+!.env.example
+*.local.json
